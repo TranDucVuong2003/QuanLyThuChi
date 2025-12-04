@@ -69,29 +69,32 @@ function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-red-50 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600 font-medium">Đang tải dữ liệu...</p>
+          <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-rose-500 mx-auto mb-4"></div>
+          <p className="text-gray-700 font-semibold">Đang tải dữ liệu...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-red-50 py-8">
       <div className="container mx-auto px-4">
         {/* Header */}
         <header className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-800 mb-2">
+          <h1 className="text-5xl font-extrabold bg-gradient-to-r from-rose-600 via-pink-600 to-red-600 bg-clip-text text-transparent mb-3">
             💰 Quản lý Thu Chi
           </h1>
-          <p className="text-gray-600">Theo dõi tài chính cá nhân của bạn</p>
+          <p className="text-gray-600 text-lg">Theo dõi tài chính cá nhân của bạn một cách thông minh</p>
         </header>
 
         {/* Transaction Form */}
         <div className="mb-8">
-          <TransactionForm onAddTransaction={handleAddTransaction} />
+          <TransactionForm
+            onAddTransaction={handleAddTransaction}
+            onRefresh={fetchTransactions}
+          />
         </div>
 
         {/* Dashboard */}

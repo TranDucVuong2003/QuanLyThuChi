@@ -38,22 +38,22 @@ const Dashboard = ({ transactions }) => {
 
   return (
     <div className="max-w-6xl mx-auto p-6">
-      <h1 className="text-3xl font-bold text-gray-800 mb-8">
-        Dashboard - Quản lý thu chi
+      <h1 className="text-3xl font-bold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent mb-8">
+        📊 Dashboard - Quản lý thu chi
       </h1>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         {/* Total Income Card */}
-        <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-lg shadow-md p-6 border-l-4 border-green-500">
+        <div className="bg-gradient-to-br from-emerald-50 to-green-50 rounded-2xl shadow-lg hover:shadow-xl transition-all p-6 border-2 border-emerald-200">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600 font-medium mb-1">Tổng thu</p>
-              <p className="text-2xl font-bold text-green-600">
+              <p className="text-sm text-gray-600 font-semibold mb-1">💰 Tổng thu</p>
+              <p className="text-2xl font-bold text-emerald-600">
                 {formatCurrency(totalIncome)}
               </p>
             </div>
-            <div className="bg-green-500 rounded-full p-3">
+            <div className="bg-gradient-to-br from-emerald-500 to-green-500 rounded-2xl p-3 shadow-lg">
               <svg
                 className="w-8 h-8 text-white"
                 fill="none"
@@ -72,15 +72,15 @@ const Dashboard = ({ transactions }) => {
         </div>
 
         {/* Total Expense Card */}
-        <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-lg shadow-md p-6 border-l-4 border-red-500">
+        <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-2xl shadow-lg hover:shadow-xl transition-all p-6 border-2 border-rose-200">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600 font-medium mb-1">Tổng chi</p>
-              <p className="text-2xl font-bold text-red-600">
+              <p className="text-sm text-gray-600 font-semibold mb-1">💸 Tổng chi</p>
+              <p className="text-2xl font-bold text-rose-600">
                 {formatCurrency(totalExpense)}
               </p>
             </div>
-            <div className="bg-red-500 rounded-full p-3">
+            <div className="bg-gradient-to-br from-rose-500 to-pink-500 rounded-2xl p-3 shadow-lg">
               <svg
                 className="w-8 h-8 text-white"
                 fill="none"
@@ -102,16 +102,16 @@ const Dashboard = ({ transactions }) => {
         <div
           className={`bg-gradient-to-br ${
             balance >= 0
-              ? "from-blue-50 to-blue-100 border-blue-500"
-              : "from-orange-50 to-orange-100 border-orange-500"
-          } rounded-lg shadow-md p-6 border-l-4`}
+              ? "from-purple-50 to-indigo-50 border-purple-200"
+              : "from-orange-50 to-amber-50 border-orange-200"
+          } rounded-2xl shadow-lg hover:shadow-xl transition-all p-6 border-2`}
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600 font-medium mb-1">Số dư</p>
+              <p className="text-sm text-gray-600 font-semibold mb-1">💎 Số dư</p>
               <p
                 className={`text-2xl font-bold ${
-                  balance >= 0 ? "text-blue-600" : "text-orange-600"
+                  balance >= 0 ? "text-purple-600" : "text-orange-600"
                 }`}
               >
                 {formatCurrency(balance)}
@@ -119,8 +119,8 @@ const Dashboard = ({ transactions }) => {
             </div>
             <div
               className={`${
-                balance >= 0 ? "bg-blue-500" : "bg-orange-500"
-              } rounded-full p-3`}
+                balance >= 0 ? "bg-gradient-to-br from-purple-500 to-indigo-500" : "bg-gradient-to-br from-orange-500 to-amber-500"
+              } rounded-2xl p-3 shadow-lg`}
             >
               <svg
                 className="w-8 h-8 text-white"
@@ -141,34 +141,34 @@ const Dashboard = ({ transactions }) => {
       </div>
 
       {/* Transactions List */}
-      <div className="bg-white rounded-lg shadow-md p-6">
-        <h2 className="text-xl font-bold text-gray-800 mb-4">
-          Danh sách giao dịch
+      <div className="bg-white rounded-2xl shadow-xl p-6 border border-pink-100">
+        <h2 className="text-2xl font-bold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent mb-6">
+          📋 Danh sách giao dịch
         </h2>
 
         {transactions.length === 0 ? (
-          <div className="text-center py-8">
-            <p className="text-gray-500">Chưa có giao dịch nào</p>
+          <div className="text-center py-12">
+            <p className="text-gray-500 text-lg">✨ Chưa có giao dịch nào</p>
           </div>
         ) : (
           <div className="space-y-3">
             {transactions.map((transaction, index) => (
               <div
                 key={transaction.id || index}
-                className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors border border-gray-200"
+                className="flex items-center justify-between p-5 bg-gradient-to-r from-gray-50 to-pink-50 rounded-xl hover:shadow-lg transition-all border-2 border-gray-100 hover:border-pink-200"
               >
                 {/* Left side - Category and Note */}
                 <div className="flex items-center gap-4 flex-1">
                   <div
-                    className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                    className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-md ${
                       transaction.type === "income"
-                        ? "bg-green-100"
-                        : "bg-red-100"
+                        ? "bg-gradient-to-br from-emerald-100 to-green-100"
+                        : "bg-gradient-to-br from-rose-100 to-pink-100"
                     }`}
                   >
                     {transaction.type === "income" ? (
                       <svg
-                        className="w-6 h-6 text-green-600"
+                        className="w-7 h-7 text-emerald-600"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -176,13 +176,13 @@ const Dashboard = ({ transactions }) => {
                         <path
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          strokeWidth="2"
+                          strokeWidth="2.5"
                           d="M7 11l5-5m0 0l5 5m-5-5v12"
                         />
                       </svg>
                     ) : (
                       <svg
-                        className="w-6 h-6 text-red-600"
+                        className="w-7 h-7 text-rose-600"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -190,7 +190,7 @@ const Dashboard = ({ transactions }) => {
                         <path
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          strokeWidth="2"
+                          strokeWidth="2.5"
                           d="M17 13l-5 5m0 0l-5-5m5 5V6"
                         />
                       </svg>
@@ -199,17 +199,17 @@ const Dashboard = ({ transactions }) => {
 
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-gray-800">
+                      <span className="font-bold text-gray-800">
                         {transaction.category}
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-xs font-medium ${
+                        className={`px-3 py-1 rounded-full text-xs font-bold shadow-sm ${
                           transaction.type === "income"
-                            ? "bg-green-100 text-green-700"
-                            : "bg-red-100 text-red-700"
+                            ? "bg-gradient-to-r from-emerald-100 to-green-100 text-emerald-700"
+                            : "bg-gradient-to-r from-rose-100 to-pink-100 text-rose-700"
                         }`}
                       >
-                        {transaction.type === "income" ? "Thu" : "Chi"}
+                        {transaction.type === "income" ? "💰 Thu" : "💸 Chi"}
                       </span>
                     </div>
                     {transaction.note && (
@@ -226,10 +226,10 @@ const Dashboard = ({ transactions }) => {
                 {/* Right side - Amount */}
                 <div className="text-right">
                   <p
-                    className={`text-lg font-bold ${
+                    className={`text-xl font-bold ${
                       transaction.type === "income"
-                        ? "text-green-600"
-                        : "text-red-600"
+                        ? "text-emerald-600"
+                        : "text-rose-600"
                     }`}
                   >
                     {transaction.type === "income" ? "+" : "-"}{" "}
